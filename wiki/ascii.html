@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCII-Tabelle – LernWiki</title>
+<style>
+  :root {
+    --text: #202122; --muted: #54595d; --link: #3366cc; --line: #a2a9b1; --line-hell: #eaecf0;
+    --flaeche: #f8f9fa; --rot: #d73333;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 17px; }
+  body { margin: 0; color: var(--text); background: #fff;
+    font-family: -apple-system, "Segoe UI", Roboto, Lato, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Kopfzeile */
+  .kopf { max-width: 1440px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 18px; }
+  .menue { width: 32px; height: 32px; display: grid; place-items: center; color: var(--text); }
+  .logo { display: flex; align-items: center; gap: 10px; color: var(--text); }
+  .logo:hover { text-decoration: none; }
+  .wortmarke { font-family: "Linux Libertine", Georgia, "Times New Roman", Times, serif; font-size: 1.45rem; letter-spacing: .02em; line-height: 1; }
+  .wortmarke small { display: block; font-size: .58rem; letter-spacing: .04em; color: var(--muted); margin-top: 4px; }
+  .suche { flex: 1; max-width: 560px; display: flex; margin-left: 12px; }
+  .suche input { flex: 1; font: inherit; font-size: .95rem; padding: 7px 10px 7px 34px; border: 1px solid var(--line); border-right: 0;
+    border-radius: 2px 0 0 2px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%2354595d' stroke-width='2'/%3E%3Cpath d='M12.5 12.5 18 18' stroke='%2354595d' stroke-width='2'/%3E%3C/svg%3E") no-repeat 9px center; }
+  .suche button { font: inherit; font-size: .95rem; font-weight: 700; padding: 7px 14px; border: 1px solid var(--line); background: var(--flaeche);
+    color: var(--text); border-radius: 0 2px 2px 0; cursor: pointer; }
+  .werkzeuge { margin-left: auto; display: flex; gap: 18px; font-size: .88rem; }
+
+  /* Seitenaufbau */
+  .seite { max-width: 1440px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 190px 1fr; gap: 28px; }
+  nav.seitenleiste { padding-top: 26px; font-size: .88rem; }
+  nav.seitenleiste h3 { font-size: .8rem; font-weight: 700; color: var(--muted); margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line-hell); }
+  nav.seitenleiste h3:first-child { margin-top: 0; }
+  nav.seitenleiste ul { list-style: none; margin: 0; padding: 0; }
+  nav.seitenleiste li { padding: 4px 0; }
+
+  main { min-width: 0; padding-bottom: 40px; }
+  .titelzeile { display: flex; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--line); padding-top: 18px; }
+  h1 { font-family: "Linux Libertine", Georgia, "Times New Roman", Times, serif; font-weight: 400; font-size: 2.1rem; line-height: 1.3; margin: 0 0 4px; }
+  .sprachen { margin-left: auto; margin-bottom: 8px; font-size: .88rem; font-weight: 700; color: var(--link); border: 1px solid var(--line); border-radius: 2px; padding: 5px 10px; white-space: nowrap; }
+
+  .reiter { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line-hell); font-size: .88rem; }
+  .reiter div { display: flex; gap: 2px; }
+  .reiter a { padding: 9px 9px 7px; border-bottom: 2px solid transparent; }
+  .reiter a.aktiv { color: var(--text); border-bottom-color: var(--text); }
+
+  .artikel { max-width: 980px; font-size: 1.1rem; line-height: 1.65; }
+  .herkunft { font-size: .85rem; color: var(--muted); margin: 10px 0 14px; }
+  .artikel p { margin: 0 0 .7em; }
+  h2 { font-family: "Linux Libertine", Georgia, "Times New Roman", Times, serif; font-weight: 400; font-size: 1.55rem;
+    border-bottom: 1px solid var(--line); margin: 1.4em 0 .5em; padding-bottom: 2px; }
+  .artikel ul { margin: .3em 0 0 1.6em; padding: 0; }
+  .artikel li { margin-bottom: .15em; }
+  a.neu { color: var(--rot); }
+
+  figure.bild { margin: 1.2em auto 1.4em; width: fit-content; max-width: 100%; border: 1px solid #c8ccd1; background: var(--flaeche); padding: 4px; }
+  figure.bild img { display: block; width: 760px; max-width: 100%; height: auto; border: 1px solid #c8ccd1; background: #fff; }
+  figure.bild figcaption { font-size: .85rem; line-height: 1.45; padding: 6px 4px 3px; }
+
+  .hinweis { border: 1px solid var(--line); border-left: 4px solid #fc3; background: #fef6e7; padding: 10px 14px; margin: .2em 0 .9em; }
+
+  footer { max-width: 1440px; margin: 0 auto; padding: 18px 24px 30px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line-hell); }
+  footer p { margin: 0 0 6px; }
+
+  @media (max-width: 900px) {
+    .seite { grid-template-columns: 1fr; }
+    nav.seitenleiste, .werkzeuge, .suche button, .sprachen { display: none; }
+    .kopf { gap: 10px; padding: 10px 12px; }
+    .seite { padding: 0 12px; }
+    .suche { min-width: 0; margin-left: 0; }
+    .suche input { min-width: 0; border-right: 1px solid var(--line); border-radius: 2px; }
+    .reiter { flex-wrap: wrap; }
+    h1 { font-size: 1.7rem; }
+  }
+
+  .hatnote { font-style: italic; color: var(--muted); font-size: .95rem; padding-left: 1.6em; margin: 0 0 .9em; }
+  .infobox { float: right; clear: right; width: 310px; margin: 4px 0 16px 24px; border: 1px solid var(--line); background: var(--flaeche); font-size: .9rem; line-height: 1.45; border-collapse: collapse; }
+  .infobox caption { font-weight: 700; font-size: 1.05rem; padding: 8px 6px; background: #eaecf0; border: 1px solid var(--line); border-bottom: 0; }
+  .infobox th, .infobox td { text-align: left; vertical-align: top; padding: 6px 8px; border-top: 1px solid var(--line-hell); }
+  .infobox th { width: 38%; }
+  .inhalt { display: inline-block; border: 1px solid var(--line); background: var(--flaeche); padding: 8px 18px 10px; font-size: .92rem; margin: .4em 0 .6em; }
+  .inhalt b { display: block; text-align: center; margin-bottom: 4px; }
+  .inhalt ol { margin: 0; padding-left: 1.4em; }
+  table.wikitable { border-collapse: collapse; background: var(--flaeche); border: 1px solid var(--line); margin: .6em 0 1em; font-size: 1rem; }
+  table.wikitable th, table.wikitable td { border: 1px solid var(--line); padding: 5px 10px; }
+  table.wikitable th { background: #eaecf0; text-align: left; }
+  table.wikitable.mitte td, table.wikitable.mitte th { text-align: center; min-width: 2.4em; }
+  table.wikitable td.p { background: #fef6e7; font-weight: 700; }
+  .klein { font-size: .9rem; color: var(--muted); }
+  .artikel ol.schritte { margin: .3em 0 .8em 1.6em; padding: 0; }
+  .artikel ol.schritte li { margin-bottom: .35em; }
+  .ergebnis { font-size: 1.15rem; margin: .4em 0 .3em; }
+  .artikel h3.schritt { font-size: 1.02rem; font-weight: 700; margin: 1.1em 0 .2em; color: var(--text); }
+  table.wikitable td.summe, table.wikitable th.summe { background: #eaf3ff; font-weight: 700; border-left: 3px solid var(--link); }
+  table.wikitable td.leer { background: transparent; border: 0; }
+  .pz { color: #C55A11; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .nummer { font-family: Consolas, "Courier New", monospace; font-size: 1.25rem; letter-spacing: .08em; background: #fef6e7; padding: 1px 8px; border-radius: 3px; }
+  .besonderheit { border: 1px solid var(--line); border-left: 4px solid var(--link); background: #eaf3ff; padding: 10px 14px; margin: 1em 0; }
+  code, pre.code { font-family: Consolas, "Courier New", monospace; }
+  code { background: var(--flaeche); border: 1px solid var(--line-hell); border-radius: 2px; padding: 0 4px; font-size: .92em; white-space: nowrap; }
+  pre.code { background: var(--flaeche); border: 1px solid var(--line-hell); padding: 12px 14px; font-size: .95rem; line-height: 1.45; overflow-x: auto; margin: .5em 0 .8em; }
+  .tipp { border: 1px solid var(--line); border-radius: 4px; margin: 0 0 14px; background: #fff; }
+  .tipp-kopf { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #eaecf0; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+  .tipp-titel { font-weight: 700; }
+  .tipp-id { font-size: .9rem; color: var(--muted); }
+  .tipp-form { padding: 10px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 1rem; }
+  .tipp-form input { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 2px; width: 12em; }
+  .tipp-form button { font: inherit; font-weight: 700; padding: 5px 14px; border: 1px solid var(--line); background: var(--flaeche); border-radius: 2px; cursor: pointer; }
+  .tipp-meldung { color: var(--rot); font-size: .95rem; }
+  .tipp.offen .tipp-form { display: none; }
+  .tipp-inhalt { padding: 10px 16px 6px; }
+  .artikel .tipp-inhalt ul { margin-top: 0; }
+  @media (max-width: 900px) { .infobox { float: none; width: 100%; margin: 0 0 16px; } }
+  table.ascii td, table.ascii th { text-align: center; padding: 3px 8px; font-size: .95rem; }
+  table.ascii td.z { font-family: Consolas, "Courier New", monospace; font-weight: 700; }
+  table.ascii td.hl { background: #fef6e7; }
+  table.ascii th.trenn, table.ascii td.trenn { border-left: 3px solid var(--line); }
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <a class="menue" href="#" aria-label="Hauptmenü">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" stroke="currentColor" stroke-width="2"/></svg>
+  </a>
+  <a class="logo" href="modulo.html" aria-label="LernWiki Hauptseite">
+    <!-- eigenes Logo: aufgeschlagenes Buch -->
+    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+      <circle cx="23" cy="23" r="21.5" fill="#f8f9fa" stroke="#a2a9b1"/>
+      <path d="M10 15c5-2 9-1 13 2v16c-4-3-8-4-13-2z" fill="#fff" stroke="#54595d" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M36 15c-5-2-9-1-13 2v16c4-3 8-4 13-2z" fill="#fff" stroke="#54595d" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M13 19.5c3-1 5.5-.6 7.5.6M13 23.5c3-1 5.5-.6 7.5.6M33 19.5c-3-1-5.5-.6-7.5.6M33 23.5c-3-1-5.5-.6-7.5.6" stroke="#a2a9b1" stroke-width="1.2" fill="none"/>
+    </svg>
+    <span class="wortmarke">LernWiki<small>Das freie Lernlexikon</small></span>
+  </a>
+  <form class="suche" onsubmit="return false" role="search">
+    <input type="search" placeholder="LernWiki durchsuchen" aria-label="LernWiki durchsuchen">
+    <button type="submit">Suchen</button>
+  </form>
+  <div class="werkzeuge">
+    <a href="#">Hilfe</a>
+    <a href="#">Mitmachen</a>
+  </div>
+</header>
+
+<div class="seite">
+  <nav class="seitenleiste" aria-label="Navigation">
+    <h3>Navigation</h3>
+    <ul>
+      <li><a href="modulo.html">Hauptseite</a></li>
+      <li><a href="#">Themenportale</a></li>
+      <li><a href="#">Zufälliger Artikel</a></li>
+    </ul>
+    <h3>Mitmachen</h3>
+    <ul>
+      <li><a href="#">Artikel verbessern</a></li>
+      <li><a href="#">Neuen Artikel anlegen</a></li>
+      <li><a href="#">Letzte Änderungen</a></li>
+    </ul>
+    <h3>Werkzeuge</h3>
+    <ul>
+      <li><a href="#">Links auf diese Seite</a></li>
+      <li><a href="#">Druckversion</a></li>
+      <li><a href="#">Artikel zitieren</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="titelzeile">
+      <h1>ASCII-Tabelle</h1>
+      <a class="sprachen" href="#">41 Sprachen ▾</a>
+    </div>
+    <div class="reiter">
+      <div><a class="aktiv" href="#">Artikel</a><a href="#">Diskussion</a></div>
+      <div><a class="aktiv" href="#">Lesen</a><a href="#">Bearbeiten</a><a href="#">Versionsgeschichte</a></div>
+    </div>
+
+    <article class="artikel">
+      <div class="herkunft">aus LernWiki, dem freien Lernlexikon</div>
+      <p class="hatnote">Dieser Artikel behandelt die Zeichenkodierung ASCII. Für die Tabelle der druckbaren Zeichen siehe <a href="#tabelle">Tabelle</a>.</p>
+
+      <table class="infobox">
+        <caption>ASCII</caption>
+        <tr><th>Langform</th><td>American Standard Code for Information Interchange</td></tr>
+        <tr><th>Veröffentlicht</th><td>1963</td></tr>
+        <tr><th>Bits je Zeichen</th><td>7</td></tr>
+        <tr><th>Zeichen</th><td>128 (Codes 0 bis 127), davon 95 druckbar</td></tr>
+        <tr><th>Nachfolger</th><td>Unicode (z. B. UTF-8); die ersten 128 Zeichen sind gleich</td></tr>
+      </table>
+
+      <p>Der <b>ASCII-Code</b> ordnet jedem Zeichen eine Zahl zu. Computer speichern keine Buchstaben oder Ziffernzeichen, sondern nur Zahlen: Das große <b>A</b> ist intern die <b>65</b>, das Ziffernzeichen <b>'0'</b> die <b>48</b>. Auch Java speichert ein Zeichen (<code>char</code>) als Zahl; für die ersten 128 Zeichen ist das genau der ASCII-Code.</p>
+
+      <div class="inhalt"><b>Inhaltsverzeichnis</b><ol>
+        <li><a href="#ziffern">Ziffern im ASCII-Code</a></li>
+        <li><a href="#tabelle">Tabelle der druckbaren Zeichen</a></li>
+        <li><a href="#java">Zeichen in Java</a></li>
+        <li><a href="#siehe">Siehe auch</a></li>
+      </ol></div>
+
+      <h2 id="ziffern">Ziffern im ASCII-Code</h2>
+      <p>Die Ziffernzeichen <b>'0'</b> bis <b>'9'</b> haben die Codes <b>48</b> bis <b>57</b>. Sie liegen direkt hintereinander und in der richtigen Reihenfolge.</p>
+      <table class="wikitable mitte"><tr><th>Zeichen</th><td>'0'</td><td>'1'</td><td>'2'</td><td>'3'</td><td>'4'</td><td>'5'</td><td>'6'</td><td>'7'</td><td>'8'</td><td>'9'</td></tr><tr><th>Code</th><td>48</td><td>49</td><td>50</td><td>51</td><td>52</td><td>53</td><td>54</td><td>55</td><td>56</td><td>57</td></tr></table>
+      <div class="besonderheit"><b>Vom Zeichen zur Zahl:</b> Zieht man vom Code eines Ziffernzeichens den Code von '0' ab, erhält man den Zahlenwert der Ziffer: '7' → 55 − 48 = <b>7</b>.</div>
+      <div class="hinweis"><b>Achtung:</b> Das Zeichen '7' ist nicht die Zahl 7. Wer mit dem Zeichen rechnet, ohne 48 abzuziehen, rechnet mit 55.</div>
+
+      <h2 id="tabelle">Tabelle der druckbaren Zeichen</h2>
+      <p class="klein">Codes 32 bis 127 (dezimal). SP = Leerzeichen, DEL = Löschzeichen (nicht druckbar). Die Ziffern sind hervorgehoben.</p>
+      <table class="wikitable ascii"><tr><th>Code</th><th>Zeichen</th><th class="trenn">Code</th><th>Zeichen</th><th class="trenn">Code</th><th>Zeichen</th><th class="trenn">Code</th><th>Zeichen</th><th class="trenn">Code</th><th>Zeichen</th><th class="trenn">Code</th><th>Zeichen</th></tr><tr><td class="">32</td><td class="z">SP</td><td class="trenn hl">48</td><td class="z hl">0</td><td class="trenn">64</td><td class="z">@</td><td class="trenn">80</td><td class="z">P</td><td class="trenn">96</td><td class="z">`</td><td class="trenn">112</td><td class="z">p</td></tr>
+<tr><td class="">33</td><td class="z">!</td><td class="trenn hl">49</td><td class="z hl">1</td><td class="trenn">65</td><td class="z">A</td><td class="trenn">81</td><td class="z">Q</td><td class="trenn">97</td><td class="z">a</td><td class="trenn">113</td><td class="z">q</td></tr>
+<tr><td class="">34</td><td class="z">"</td><td class="trenn hl">50</td><td class="z hl">2</td><td class="trenn">66</td><td class="z">B</td><td class="trenn">82</td><td class="z">R</td><td class="trenn">98</td><td class="z">b</td><td class="trenn">114</td><td class="z">r</td></tr>
+<tr><td class="">35</td><td class="z">#</td><td class="trenn hl">51</td><td class="z hl">3</td><td class="trenn">67</td><td class="z">C</td><td class="trenn">83</td><td class="z">S</td><td class="trenn">99</td><td class="z">c</td><td class="trenn">115</td><td class="z">s</td></tr>
+<tr><td class="">36</td><td class="z">$</td><td class="trenn hl">52</td><td class="z hl">4</td><td class="trenn">68</td><td class="z">D</td><td class="trenn">84</td><td class="z">T</td><td class="trenn">100</td><td class="z">d</td><td class="trenn">116</td><td class="z">t</td></tr>
+<tr><td class="">37</td><td class="z">%</td><td class="trenn hl">53</td><td class="z hl">5</td><td class="trenn">69</td><td class="z">E</td><td class="trenn">85</td><td class="z">U</td><td class="trenn">101</td><td class="z">e</td><td class="trenn">117</td><td class="z">u</td></tr>
+<tr><td class="">38</td><td class="z">&amp;</td><td class="trenn hl">54</td><td class="z hl">6</td><td class="trenn">70</td><td class="z">F</td><td class="trenn">86</td><td class="z">V</td><td class="trenn">102</td><td class="z">f</td><td class="trenn">118</td><td class="z">v</td></tr>
+<tr><td class="">39</td><td class="z">'</td><td class="trenn hl">55</td><td class="z hl">7</td><td class="trenn">71</td><td class="z">G</td><td class="trenn">87</td><td class="z">W</td><td class="trenn">103</td><td class="z">g</td><td class="trenn">119</td><td class="z">w</td></tr>
+<tr><td class="">40</td><td class="z">(</td><td class="trenn hl">56</td><td class="z hl">8</td><td class="trenn">72</td><td class="z">H</td><td class="trenn">88</td><td class="z">X</td><td class="trenn">104</td><td class="z">h</td><td class="trenn">120</td><td class="z">x</td></tr>
+<tr><td class="">41</td><td class="z">)</td><td class="trenn hl">57</td><td class="z hl">9</td><td class="trenn">73</td><td class="z">I</td><td class="trenn">89</td><td class="z">Y</td><td class="trenn">105</td><td class="z">i</td><td class="trenn">121</td><td class="z">y</td></tr>
+<tr><td class="">42</td><td class="z">*</td><td class="trenn">58</td><td class="z">:</td><td class="trenn">74</td><td class="z">J</td><td class="trenn">90</td><td class="z">Z</td><td class="trenn">106</td><td class="z">j</td><td class="trenn">122</td><td class="z">z</td></tr>
+<tr><td class="">43</td><td class="z">+</td><td class="trenn">59</td><td class="z">;</td><td class="trenn">75</td><td class="z">K</td><td class="trenn">91</td><td class="z">[</td><td class="trenn">107</td><td class="z">k</td><td class="trenn">123</td><td class="z">{</td></tr>
+<tr><td class="">44</td><td class="z">,</td><td class="trenn">60</td><td class="z">&lt;</td><td class="trenn">76</td><td class="z">L</td><td class="trenn">92</td><td class="z">\</td><td class="trenn">108</td><td class="z">l</td><td class="trenn">124</td><td class="z">|</td></tr>
+<tr><td class="">45</td><td class="z">-</td><td class="trenn">61</td><td class="z">=</td><td class="trenn">77</td><td class="z">M</td><td class="trenn">93</td><td class="z">]</td><td class="trenn">109</td><td class="z">m</td><td class="trenn">125</td><td class="z">}</td></tr>
+<tr><td class="">46</td><td class="z">.</td><td class="trenn">62</td><td class="z">&gt;</td><td class="trenn">78</td><td class="z">N</td><td class="trenn">94</td><td class="z">^</td><td class="trenn">110</td><td class="z">n</td><td class="trenn">126</td><td class="z">~</td></tr>
+<tr><td class="">47</td><td class="z">/</td><td class="trenn">63</td><td class="z">?</td><td class="trenn">79</td><td class="z">O</td><td class="trenn">95</td><td class="z">_</td><td class="trenn">111</td><td class="z">o</td><td class="trenn">127</td><td class="z">DEL</td></tr></table>
+      <p class="klein">Großbuchstaben: 65 bis 90 · Kleinbuchstaben: 97 bis 122 · Abstand zwischen 'A' und 'a': 32.</p>
+
+      <h2 id="java">Zeichen in Java</h2>
+      <p>Ein <code>char</code> wird in einfache Anführungszeichen gesetzt (<code>'A'</code>), ein <code>String</code> in doppelte (<code>"A"</code>). Mit einem <code>char</code> kann Java rechnen, weil es intern eine Zahl ist:</p>
+<pre class="code">char buchstabe = 'A';
+System.out.println((int) buchstabe);         // 65  (Code von 'A')
+System.out.println(buchstabe + 1);           // 66  (Rechnen mit dem Code)
+System.out.println((char) (buchstabe + 1));  // B   (Code 66 als Zeichen)
+
+System.out.println('7' - '0');               // 7   (55 - 48)</pre>
+      <p>Aus einem <code>String</code> holt man ein einzelnes Zeichen mit <code>charAt(index)</code>. Gezählt wird ab 0: Bei <code>"Allgäu"</code> liefert <code>charAt(0)</code> das Zeichen <code>'A'</code>.</p>
+
+      <h2 id="siehe">Siehe auch</h2>
+      <ul>
+        <li><a href="modulo.html">Modulo</a></li>
+        <li><a class="neu" href="#">Unicode</a></li>
+      </ul>
+    </article>
+  </main>
+</div>
+
+<footer>
+  <p>Diese Seite wurde zuletzt am 6. Dezember 2026 um 16:05 Uhr bearbeitet.</p>
+  <p>Fiktive Unterrichtsseite für die Übungsstunde „Modulo und ASCII“ (LF11a). Kein Wikipedia-Artikel.</p>
+</footer>
+
+<script>
+  // Links ohne Ziel bleiben im Unterricht folgenlos
+  document.querySelectorAll('a[href="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); });
+  });
+</script>
+</body>
+</html>
